@@ -7,7 +7,7 @@ $types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=
   '.png'='image/png'; '.gif'='image/gif'; '.mp3'='audio/mpeg'; '.mp4'='video/mp4'; '.ico'='image/x-icon' }
 $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Any, $Port)
 $listener.Start()
-Write-Host "Regina - servidor listo" -ForegroundColor Green
+Write-Host "Universo de Glifos - servidor listo" -ForegroundColor Green
 Write-Host "  En este computador:  http://localhost:$Port"
 Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue | Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' -and $_.InterfaceAlias -notmatch 'VirtualBox|Host-Only|vEthernet|Tailscale|Loopback' } |
   ForEach-Object { Write-Host ("  En el celular ({0}):  http://{1}:{2}" -f $_.InterfaceAlias, $_.IPAddress, $Port) -ForegroundColor Cyan }

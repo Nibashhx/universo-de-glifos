@@ -9,9 +9,9 @@ const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 /* ---------- textos ---------- */
 const I18N = {
-  es: { ask: 'Eres Regina?', yes: 'Sí', no: 'No', back: 'Volver', nope: 'Entonces bye', replay: 'Ver otra vez', resume: 'Reanudar', paused: 'En pausa', restart: 'Volver a empezar',
+  es: { ask: 'Eres tú?', yes: 'Sí', no: 'No', back: 'Volver', nope: 'Entonces bye', replay: 'Ver otra vez', resume: 'Reanudar', paused: 'En pausa', restart: 'Volver a empezar',
         noaudio: 'No se pudo reproducir assets/full.mp3 — se muestra sin música', hint: 'Ahora explora: arrastra para girar · pellizca para acercar · dos dedos para mover' },
-  en: { ask: 'Are you Regina?', yes: 'Yes', no: 'No', back: 'Back', nope: 'Then bye', replay: 'Watch again', resume: 'Resume', paused: 'Paused', restart: 'Start over',
+  en: { ask: 'Is it you?', yes: 'Yes', no: 'No', back: 'Back', nope: 'Then bye', replay: 'Watch again', resume: 'Resume', paused: 'Paused', restart: 'Start over',
         noaudio: 'Could not play assets/full.mp3 — playing without music', hint: 'Now explore: drag to rotate · pinch to zoom · two fingers to move' }
 };
 let lang = 'es';
@@ -24,13 +24,13 @@ function renderUI() {
   const L = I18N[lang], T = PXI.text, C = PXI.CREAM, K = PXI.INK, small = Math.max(2, US - 1);
   const maxQ = Math.min(innerWidth * .9, 150 * US) - 34 * US;
   T($('#langTx'), lang.toUpperCase(), small, K);
-  T($('#askTitle'), 'REGINA.EXE', small, K); T($('#nopeTitle'), 'ERROR.EXE', small, K);
+  T($('#askTitle'), 'UNIVERSO.EXE', small, K); T($('#nopeTitle'), 'ERROR.EXE', small, K);
   ['#tb1', '#tb4'].forEach(s => PXI.icon($(s), 'min', small, K)); ['#tb2', '#tb5'].forEach(s => PXI.icon($(s), 'max', small, K)); ['#tb3', '#tb6'].forEach(s => PXI.icon($(s), 'close', small, K));
   PXI.heart($('#askIco'), US + 1, C);
   T($('#askText'), L.ask, US + 1, C, maxQ, 'center');
   T($('#yesTx'), L.yes, US + 1, K); T($('#noTx'), L.no, US + 1, K);
   T($('#nopeText'), L.nope, US, C, Math.min(innerWidth * .9, 150 * US) - 14 * US, 'center'); T($('#backTx'), L.back, US + 1, K);
-  T($("#replayTx"), L.replay, Math.max(2, US - 1), K); T($('#endTitle'), 'REGINA.EXE', small, K); PXI.icon($('#endCloseIco'), 'close', small, K);
+  T($("#replayTx"), L.replay, Math.max(2, US - 1), K); T($('#endTitle'), 'UNIVERSO.EXE', small, K); PXI.icon($('#endCloseIco'), 'close', small, K);
   T($('#endText'), SHOW.finale[lang], US, C, Math.min(innerWidth * .86, 130 * US) - 20 * US, 'center'); $('#hint').textContent = L.hint; document.documentElement.lang = lang;
   PXI.icon($('#pauseIco'), 'pause', Math.max(2, US - 1), K); PXI.icon($('#restartIco'), 'restart', Math.max(1, Math.round(small * 7 / 11)), K); const pw = Math.min(innerWidth * .56, 78 * US); T($('#resumeTx'), L.resume, small, K, pw, 'center'); T($('#restart2Tx'), L.restart, small, K, pw, 'center'); T($('#pausedTx'), L.paused, US, C, pw, 'center');
 }

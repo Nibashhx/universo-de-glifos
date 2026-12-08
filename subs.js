@@ -101,9 +101,9 @@ window.Subs = (() => {
     const plain = out.length && !/^\s*\[\d/m.test(src), lines = src.split('\n').map(s => s.trim()).filter(Boolean);
     if (plain) SUB_REPEAT.forEach(([n, s]) => { if (lines[n - 1]) out.push({ s, text: lines[n - 1] }); });
     // pasa a tiempo del video (t = canción − AUDIO_OFFSET), con el mismo adelanto y desfase que la primera parte
-    let shift = LYRIC_SHIFT; try { shift += parseFloat(localStorage.getItem('regina.shift') || '0') || 0; } catch (e) {}
+    let shift = LYRIC_SHIFT; try { shift += parseFloat(localStorage.getItem('glifos.shift') || '0') || 0; } catch (e) {}
     // tiempos marcados con sync.html (modo «Subtítulos») en este navegador: tienen prioridad
-    try { const a = JSON.parse(localStorage.getItem('regina.subStarts') || 'null'), ln = src.split('\n').map(s => s.trim()).filter(Boolean);
+    try { const a = JSON.parse(localStorage.getItem('glifos.subStarts') || 'null'), ln = src.split('\n').map(s => s.trim()).filter(Boolean);
       if (Array.isArray(a) && a.length === ln.length && a.length) { const first = a[0] + AUDIO_OFFSET; return out.filter(o => o.s < first - 1 && ln.includes(o.text)).map(o => ({ t: o.s - AUDIO_OFFSET - LYRIC_LEAD + shift, text: o.text })).concat(ln.map((x, i) => ({ t: a[i] - LYRIC_LEAD + shift, text: x === '-' ? '' : x }))).sort((p, q) => p.t - q.t); } } catch (e) {}
     return out.map(o => ({ t: o.s - AUDIO_OFFSET - LYRIC_LEAD + shift, text: o.text === '-' ? '' : o.text })).sort((a, b) => a.t - b.t);
   }

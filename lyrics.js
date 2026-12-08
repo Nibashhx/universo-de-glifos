@@ -91,7 +91,7 @@ function _plan(en, es) {
     return { gap: e.gap, ce, cs, w: e.text.length + (e.gap ? 14 : 0) };
   });
   // ► Si hay tiempos marcados con sync.html (en LINE_STARTS, o guardados en este navegador), se usan esos y se ignora el reparto automático.
-  const manual = (LINE_STARTS.length === rows.length) ? LINE_STARTS : (() => { try { const a = JSON.parse(localStorage.getItem('regina.lineStarts') || 'null'); return Array.isArray(a) && a.length === rows.length ? a : null; } catch (e) { return null; } })() || (LINE_BARS.length === rows.length ? LINE_BARS.map((b, i, arr) => +(BAR_START + LYRIC_SHIFT + arr.slice(0, i).reduce((x, y) => x + y, 0) * BAR).toFixed(2)) : null);
+  const manual = (LINE_STARTS.length === rows.length) ? LINE_STARTS : (() => { try { const a = JSON.parse(localStorage.getItem('glifos.lineStarts') || 'null'); return Array.isArray(a) && a.length === rows.length ? a : null; } catch (e) { return null; } })() || (LINE_BARS.length === rows.length ? LINE_BARS.map((b, i, arr) => +(BAR_START + LYRIC_SHIFT + arr.slice(0, i).reduce((x, y) => x + y, 0) * BAR).toFixed(2)) : null);
   if (manual) {
     const sc = [];
     rows.forEach((r, i) => {
@@ -123,12 +123,12 @@ const _lyricScenes = _plan(_parse(LETRA_EN), _parse(LETRA_ES));
 
 // ► AJUSTES MANUALES opcionales (los genera sync.html):
 //   SCENE_STARTS = un tiempo por frase (modo "frases" de sync.html; tiene prioridad sobre todo lo demás).
-//   Desfase global: sync.html lo guarda en este navegador (regina.shift); pásalo a LYRIC_SHIFT cuando lo des por bueno.
+//   Desfase global: sync.html lo guarda en este navegador (glifos.shift); pásalo a LYRIC_SHIFT cuando lo des por bueno.
 const SCENE_STARTS = [];
 (function () {
   let o = SCENE_STARTS.length === _lyricScenes.length ? SCENE_STARTS : null, sh = 0;
-  try { if (!o) { const a = JSON.parse(localStorage.getItem('regina.sceneStarts') || 'null'); if (Array.isArray(a) && a.length === _lyricScenes.length) o = a; }
-        sh = parseFloat(localStorage.getItem('regina.shift') || '0') || 0; } catch (e) {}
+  try { if (!o) { const a = JSON.parse(localStorage.getItem('glifos.sceneStarts') || 'null'); if (Array.isArray(a) && a.length === _lyricScenes.length) o = a; }
+        sh = parseFloat(localStorage.getItem('glifos.shift') || '0') || 0; } catch (e) {}
   sh += LYRIC_SHIFT;
   _lyricScenes.forEach((s, i) => { if (o) s.t = i ? o[i] : 0; if (sh && i) s.t = +(s.t + sh).toFixed(2); });
 })();

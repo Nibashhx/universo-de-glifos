@@ -1,5 +1,5 @@
-const CACHE = 'regina-v5';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'ui98.js', 'lyricfx.js', 'engine.js', 'lyrics.js', 'manifest.json', 'assets/icon.svg'];
+const CACHE = 'glifos-v6';
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'ui98.js', 'lyricfx.js', 'engine.js', 'lyrics.js', 'subs.js', 'manifest.json', 'assets/icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

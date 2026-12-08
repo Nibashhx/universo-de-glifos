@@ -1,6 +1,6 @@
 {
-  "name": "Regina",
-  "short_name": "Regina",
+  "name": "Universo de Glifos",
+  "short_name": "Glifos",
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "portrait",

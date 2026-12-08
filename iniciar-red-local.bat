@@ -1,5 +1,5 @@
 @echo off
 cd /d "%~dp0"
-title Regina - servidor local
+title Universo de Glifos - servidor local
 powershell -NoProfile -ExecutionPolicy Bypass -File serve.ps1
 pause
