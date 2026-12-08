@@ -9,9 +9,9 @@ const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 /* ---------- textos ---------- */
 const I18N = {
-  es: { ask: 'Eres tú?', yes: 'Sí', no: 'No', back: 'Volver', nope: 'Entonces bye', replay: 'Ver otra vez', resume: 'Reanudar', paused: 'En pausa', restart: 'Volver a empezar',
+  es: { ask: 'Quieres entrar?', yes: 'Sí', no: 'No', back: 'Volver', nope: 'Entonces bye', replay: 'Ver otra vez', resume: 'Reanudar', paused: 'En pausa', restart: 'Volver a empezar',
         noaudio: 'No se pudo reproducir assets/full.mp3 — se muestra sin música', hint: 'Ahora explora: arrastra para girar · pellizca para acercar · dos dedos para mover' },
-  en: { ask: 'Is it you?', yes: 'Yes', no: 'No', back: 'Back', nope: 'Then bye', replay: 'Watch again', resume: 'Resume', paused: 'Paused', restart: 'Start over',
+  en: { ask: 'Want to come in?', yes: 'Yes', no: 'No', back: 'Back', nope: 'Then bye', replay: 'Watch again', resume: 'Resume', paused: 'Paused', restart: 'Start over',
         noaudio: 'Could not play assets/full.mp3 — playing without music', hint: 'Now explore: drag to rotate · pinch to zoom · two fingers to move' }
 };
 let lang = 'es';

@@ -1,4 +1,4 @@
-const CACHE = 'glifos-v6';
+const CACHE = 'glifos-v7';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'ui98.js', 'lyricfx.js', 'engine.js', 'lyrics.js', 'subs.js', 'manifest.json', 'assets/icon.svg'];
 
 self.addEventListener('install', e => {
